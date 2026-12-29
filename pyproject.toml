@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "holdfast"
+version = "0.1.0"
+description = "A crash-safe job queue with its own write-ahead log"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Tathya Sharma" }]
+dependencies = ["fastapi>=0.115", "uvicorn>=0.30", "uvloop>=0.19; sys_platform != 'win32'", "httptools>=0.6", "httpx>=0.27"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx2>=2", "ruff>=0.6", "aiohttp>=3.10"]
+
+[project.scripts]
+holdfast = "holdfast.cli:main"
+
+[tool.setuptools]
+packages = ["holdfast"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
