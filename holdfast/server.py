@@ -73,7 +73,13 @@ def create_app(directory: Path, config: Config | None = None) -> FastAPI:
 
     @app.post("/queues/{queue}/jobs", status_code=201)
     async def enqueue(queue: QueueName, body: EnqueueBody, response: Response):
-        if len(json.dumps(body.payload)) > MAX_PAYLOAD:
+        try:
+            size = len(json.dumps(body.payload, ensure_ascii=False, allow_nan=False).encode())
+        except ValueError:
+            # Python's parser accepts NaN and broken Unicode, but neither can be sent back out,
+            # so a worker could never receive such a job.
+            return JSONResponse({"error": "payload is not valid JSON"}, 422)
+        if size > MAX_PAYLOAD:
             return JSONResponse({"error": f"payload is over {MAX_PAYLOAD} bytes"}, 413)
         job, created = await broker().enqueue(
             queue, body.payload, body.key, body.delay, body.max_attempts

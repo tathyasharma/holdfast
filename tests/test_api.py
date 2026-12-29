@@ -25,3 +25,14 @@ def test_bad_requests_are_refused(tmp_path):
         assert http.post("/queues/q/jobs", json={"max_attempts": 0}).status_code == 422
         assert http.post("/queues/q/jobs", json={"payload": "x" * 300_000}).status_code == 413
         assert http.get("/jobs/nope").status_code == 404
+
+
+def test_payload_that_could_not_be_sent_to_a_worker_is_refused(tmp_path):
+    with TestClient(create_app(tmp_path)) as http:
+        for payload in ("NaN", r'"\ud800"'):
+            body = f'{{"payload": {payload}}}'
+            response = http.post(
+                "/queues/q/jobs", content=body, headers={"content-type": "application/json"}
+            )
+            assert response.status_code == 422
+        assert http.get("/stats").json() == {}
