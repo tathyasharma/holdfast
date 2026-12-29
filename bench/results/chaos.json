@@ -1,0 +1,12 @@
+{
+  "accepted": 5000,
+  "distinct_ids": 5000,
+  "states": {
+    "done": 5000
+  },
+  "never_run": 0,
+  "run_more_than_once": 3,
+  "broker_kills": 30,
+  "worker_kills": 30,
+  "kills_while_producing": 60
+}

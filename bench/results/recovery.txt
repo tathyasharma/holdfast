@@ -1,0 +1,3 @@
+100,000 jobs from log: 53 MB, recovered in 1.37 s
+100,000 jobs from snapshot: 50 MB, recovered in 1.11 s
+taking the snapshot blocked requests for 0.35 s

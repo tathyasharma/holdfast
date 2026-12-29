@@ -1,0 +1,74 @@
+{
+  "machine": {
+    "cpus": 4,
+    "python": "3.13.18",
+    "fsync_ms": 0.111,
+    "added_fsync_ms": 2.0
+  },
+  "rows": [
+    {
+      "clients": 32,
+      "mode": "one fsync each",
+      "requests_per_s": 355.6666666666667,
+      "p50_ms": 87.33701705932617,
+      "p99_ms": 93.91546249389648,
+      "records_per_fsync": 1.0,
+      "broker_cpu_cores": 0.25871545670850765,
+      "runs": [
+        {
+          "requests_per_s": 355.6666666666667,
+          "p50_ms": 87.02898025512695,
+          "p99_ms": 93.91546249389648,
+          "records_per_fsync": 1.0,
+          "broker_cpu_cores": 0.2601084025585354
+        },
+        {
+          "requests_per_s": 356.0,
+          "p50_ms": 87.33701705932617,
+          "p99_ms": 91.35007858276367,
+          "records_per_fsync": 1.0,
+          "broker_cpu_cores": 0.25140195202225374
+        },
+        {
+          "requests_per_s": 348.3333333333333,
+          "p50_ms": 88.53411674499512,
+          "p99_ms": 98.64473342895508,
+          "records_per_fsync": 1.0,
+          "broker_cpu_cores": 0.25871545670850765
+        }
+      ]
+    },
+    {
+      "clients": 32,
+      "mode": "group commit",
+      "requests_per_s": 2530.0,
+      "p50_ms": 11.572599411010742,
+      "p99_ms": 25.779247283935547,
+      "records_per_fsync": 15.980558930741191,
+      "broker_cpu_cores": 0.6332730166286145,
+      "runs": [
+        {
+          "requests_per_s": 2530.0,
+          "p50_ms": 12.320518493652344,
+          "p99_ms": 19.512414932250977,
+          "records_per_fsync": 15.980558930741191,
+          "broker_cpu_cores": 0.7119572348244735
+        },
+        {
+          "requests_per_s": 2230.0,
+          "p50_ms": 11.572599411010742,
+          "p99_ms": 38.1016731262207,
+          "records_per_fsync": 15.901986754966888,
+          "broker_cpu_cores": 0.6332730166286145
+        },
+        {
+          "requests_per_s": 2634.0,
+          "p50_ms": 11.360645294189453,
+          "p99_ms": 25.779247283935547,
+          "records_per_fsync": 15.995934959349594,
+          "broker_cpu_cores": 0.6234467916294847
+        }
+      ]
+    }
+  ]
+}
