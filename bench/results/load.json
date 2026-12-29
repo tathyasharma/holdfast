@@ -1,0 +1,202 @@
+{
+  "machine": {
+    "cpus": 4,
+    "python": "3.13.18",
+    "fsync_ms": 0.097,
+    "added_fsync_ms": 0
+  },
+  "rows": [
+    {
+      "clients": 1,
+      "mode": "one fsync each",
+      "requests_per_s": 1027.75,
+      "p50_ms": 0.9136199951171875,
+      "p99_ms": 1.8193721771240234,
+      "records_per_fsync": 1.0,
+      "broker_cpu_cores": 0.5761549552518196,
+      "runs": [
+        {
+          "requests_per_s": 1027.75,
+          "p50_ms": 0.9136199951171875,
+          "p99_ms": 1.6922950744628906,
+          "records_per_fsync": 1.0,
+          "broker_cpu_cores": 0.5760198014732426
+        },
+        {
+          "requests_per_s": 961.25,
+          "p50_ms": 0.9965896606445312,
+          "p99_ms": 1.8489360809326172,
+          "records_per_fsync": 1.0,
+          "broker_cpu_cores": 0.5777991764608875
+        },
+        {
+          "requests_per_s": 1051.5,
+          "p50_ms": 0.8902549743652344,
+          "p99_ms": 1.8193721771240234,
+          "records_per_fsync": 1.0,
+          "broker_cpu_cores": 0.5761549552518196
+        }
+      ]
+    },
+    {
+      "clients": 1,
+      "mode": "group commit",
+      "requests_per_s": 1022.0,
+      "p50_ms": 0.9171962738037109,
+      "p99_ms": 1.9462108612060547,
+      "records_per_fsync": 1.0,
+      "broker_cpu_cores": 0.5827250175104531,
+      "runs": [
+        {
+          "requests_per_s": 915.75,
+          "p50_ms": 1.0077953338623047,
+          "p99_ms": 2.1381378173828125,
+          "records_per_fsync": 1.0,
+          "broker_cpu_cores": 0.5494408179033541
+        },
+        {
+          "requests_per_s": 1081.75,
+          "p50_ms": 0.8878707885742188,
+          "p99_ms": 1.5723705291748047,
+          "records_per_fsync": 1.0,
+          "broker_cpu_cores": 0.6009783761200693
+        },
+        {
+          "requests_per_s": 1022.0,
+          "p50_ms": 0.9171962738037109,
+          "p99_ms": 1.9462108612060547,
+          "records_per_fsync": 1.0,
+          "broker_cpu_cores": 0.5827250175104531
+        }
+      ]
+    },
+    {
+      "clients": 32,
+      "mode": "one fsync each",
+      "requests_per_s": 1497.0,
+      "p50_ms": 20.90764045715332,
+      "p99_ms": 32.418012619018555,
+      "records_per_fsync": 1.0,
+      "broker_cpu_cores": 0.8727341804068253,
+      "runs": [
+        {
+          "requests_per_s": 1481.25,
+          "p50_ms": 20.978212356567383,
+          "p99_ms": 32.418012619018555,
+          "records_per_fsync": 1.0,
+          "broker_cpu_cores": 0.8727341804068253
+        },
+        {
+          "requests_per_s": 1584.25,
+          "p50_ms": 19.481658935546875,
+          "p99_ms": 32.09233283996582,
+          "records_per_fsync": 1.0,
+          "broker_cpu_cores": 0.8961561640616078
+        },
+        {
+          "requests_per_s": 1497.0,
+          "p50_ms": 20.90764045715332,
+          "p99_ms": 33.652544021606445,
+          "records_per_fsync": 1.0,
+          "broker_cpu_cores": 0.8720879453221928
+        }
+      ]
+    },
+    {
+      "clients": 32,
+      "mode": "group commit",
+      "requests_per_s": 4105.5,
+      "p50_ms": 7.582426071166992,
+      "p99_ms": 13.24152946472168,
+      "records_per_fsync": 15.92740926157697,
+      "broker_cpu_cores": 1.0066092797658543,
+      "runs": [
+        {
+          "requests_per_s": 3783.75,
+          "p50_ms": 7.943630218505859,
+          "p99_ms": 15.435934066772461,
+          "records_per_fsync": 15.917288135593221,
+          "broker_cpu_cores": 1.005262917908627
+        },
+        {
+          "requests_per_s": 4288.25,
+          "p50_ms": 7.28917121887207,
+          "p99_ms": 11.532306671142578,
+          "records_per_fsync": 15.92740926157697,
+          "broker_cpu_cores": 1.0088786607400113
+        },
+        {
+          "requests_per_s": 4105.5,
+          "p50_ms": 7.582426071166992,
+          "p99_ms": 13.24152946472168,
+          "records_per_fsync": 15.948783610755441,
+          "broker_cpu_cores": 1.0066092797658543
+        }
+      ]
+    },
+    {
+      "clients": 128,
+      "mode": "one fsync each",
+      "requests_per_s": 1503.0,
+      "p50_ms": 83.05191993713379,
+      "p99_ms": 103.58715057373047,
+      "records_per_fsync": 1.0,
+      "broker_cpu_cores": 0.8680701860821931,
+      "runs": [
+        {
+          "requests_per_s": 1693.5,
+          "p50_ms": 74.38921928405762,
+          "p99_ms": 90.2092456817627,
+          "records_per_fsync": 1.0,
+          "broker_cpu_cores": 0.8998963950410936
+        },
+        {
+          "requests_per_s": 1439.5,
+          "p50_ms": 86.54093742370605,
+          "p99_ms": 103.58715057373047,
+          "records_per_fsync": 1.0,
+          "broker_cpu_cores": 0.8680701860821931
+        },
+        {
+          "requests_per_s": 1503.0,
+          "p50_ms": 83.05191993713379,
+          "p99_ms": 106.89067840576172,
+          "records_per_fsync": 1.0,
+          "broker_cpu_cores": 0.802614937795519
+        }
+      ]
+    },
+    {
+      "clients": 128,
+      "mode": "group commit",
+      "requests_per_s": 3972.0,
+      "p50_ms": 29.593944549560547,
+      "p99_ms": 67.4753189086914,
+      "records_per_fsync": 61.405541561712845,
+      "broker_cpu_cores": 1.0194867817451232,
+      "runs": [
+        {
+          "requests_per_s": 3972.0,
+          "p50_ms": 29.593944549560547,
+          "p99_ms": 94.61760520935059,
+          "records_per_fsync": 61.39152119700748,
+          "broker_cpu_cores": 1.0216639717837728
+        },
+        {
+          "requests_per_s": 3870.75,
+          "p50_ms": 29.902935028076172,
+          "p99_ms": 66.48778915405273,
+          "records_per_fsync": 61.405541561712845,
+          "broker_cpu_cores": 1.0169269193153188
+        },
+        {
+          "requests_per_s": 4155.25,
+          "p50_ms": 29.050350189208984,
+          "p99_ms": 67.4753189086914,
+          "records_per_fsync": 61.64778325123153,
+          "broker_cpu_cores": 1.0194867817451232
+        }
+      ]
+    }
+  ]
+}

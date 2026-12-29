@@ -10,6 +10,10 @@ class LeaseLost(Exception):
     """The broker gave the job to someone else."""
 
 
+class Unavailable(Exception):
+    """The broker did not answer, or cannot write to its disk."""
+
+
 class Client:
     def __init__(self, url: str = "http://127.0.0.1:8080", retry_for: float = 30.0) -> None:
         self.retry_for = retry_for
@@ -55,13 +59,11 @@ class Client:
                 response = self._http.post(path, json=body)
                 if response.status_code != 503:
                     break
-                problem: Exception = httpx.HTTPStatusError(
-                    "broker unavailable", request=response.request, response=response
-                )
+                problem = response.text
             except httpx.TransportError as error:
-                problem = error
+                problem = str(error)
             if time.monotonic() + pause > deadline:
-                raise problem
+                raise Unavailable(problem)
             time.sleep(pause)
             pause = min(pause * 2, 1.0)
         if response.status_code == 409 and "lease" in response.text:

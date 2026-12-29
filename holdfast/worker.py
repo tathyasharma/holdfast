@@ -6,9 +6,7 @@ import socket
 import threading
 from collections.abc import Callable
 
-import httpx
-
-from .client import Client, LeaseLost
+from .client import Client, LeaseLost, Unavailable
 
 log = logging.getLogger("holdfast.worker")
 
@@ -50,8 +48,8 @@ class Worker:
                     self._run_job(job)
             except LeaseLost:
                 log.warning("lost a lease, someone else will finish that job")
-            except httpx.TransportError as error:
-                log.warning("broker unreachable: %s", error)
+            except Unavailable as error:
+                log.warning("broker unavailable: %s", error)
 
     def _run_job(self, job: dict) -> None:
         finished = threading.Event()
@@ -81,5 +79,5 @@ class Worker:
                 self.client.heartbeat(job, self.lease_for)
             except LeaseLost:
                 return
-            except httpx.HTTPError as error:
+            except Unavailable as error:
                 log.warning("heartbeat for %s failed: %s", job["id"], error)
